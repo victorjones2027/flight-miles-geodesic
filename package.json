@@ -1,0 +1,24 @@
+{
+  "name": "flight-miles-geodesic",
+  "version": "1.0.0",
+  "description": "Zero-dependency WGS-84 Vincenty great-circle flight distance (mi/km/nm), initial true bearing, block flight time, and EU261/UK261 distance tier calculator.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js"
+  },
+  "scripts": {
+    "test": "node test.mjs"
+  },
+  "keywords": [
+    "aviation",
+    "flight-distance",
+    "great-circle",
+    "wgs84",
+    "vincenty",
+    "eu261",
+    "uk261"
+  ],
+  "homepage": "https://flightmilecalculator.com/",
+  "license": "MIT"
+}
