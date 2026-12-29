@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MileArc Flight Miles Geodesic: 72-Route WGS-84 &amp; EU261 Benchmark (2026)</title>
+  <meta name="description" content="Open-source MIT aviation geodesic benchmark comparing WGS-84 Vincenty vs spherical Haversine across 72 scheduled airline routes, with EU261/UK261 distance tiers, charts, JSON API, and remote MCP server.">
+  <link rel="canonical" href="https://victorjones2027.github.io/flight-miles-geodesic/">
+  <style>
+    :root {
+      --bg: #0f141a;
+      --surface: #161d26;
+      --surface-2: #1c2430;
+      --border: #2e3a48;
+      --text: #f2f4f7;
+      --muted: #a0aec0;
+      --gold: #d6b25e;
+      --teal: #40c4aa;
+      --coral: #e86c5e;
+      --blue: #60a5fa;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: var(--gold); text-decoration: none; border-bottom: 1px solid rgba(214,178,94,0.35); }
+    a:hover { color: #fff; border-bottom-color: var(--gold); }
+    .topbar {
+      height: 5px;
+      background: linear-gradient(90deg, var(--gold), var(--teal), var(--blue));
+    }
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+    header {
+      padding: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 28px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(26px, 4vw, 38px);
+      line-height: 1.2;
+      color: #fff;
+    }
+    .lead {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 78ch;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: #0f141a;
+      border-color: var(--gold);
+    }
+    .btn-primary:hover { background: #e5c474; color: #0f141a; }
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .kpi .label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .kpi .val { font-size: 24px; font-weight: 700; margin-top: 6px; color: #fff; }
+    .kpi .sub { font-size: 13px; color: var(--gold); margin-top: 2px; }
+    section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 26px;
+      margin-bottom: 24px;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 22px;
+      color: #fff;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+    }
+    p { margin: 10px 0 14px; color: #d8dee6; }
+    figure { margin: 18px 0 0; }
+    figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0f141a;
+    }
+    figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+    .table-wrap { overflow-x: auto; margin-top: 14px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      min-width: 620px;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; background: var(--surface-2); }
+    td.num, th.num { text-align: right; font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+    .neg { color: var(--coral); }
+    .pos { color: var(--teal); }
+    .tiers {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .tier {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+    .tier h3 { margin: 0 0 6px; font-size: 16px; color: var(--blue); }
+    .tier .amt { font-size: 22px; font-weight: 700; color: #fff; margin: 4px 0 6px; }
+    .tier p { margin: 0; font-size: 13px; color: var(--muted); }
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .link-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+    .link-card h3 { margin: 0 0 8px; font-size: 14px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--teal); }
+    .link-card ul { margin: 0; padding-left: 18px; }
+    .link-card li { margin: 6px 0; font-size: 14px; }
+    pre {
+      background: #0b0f14;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-size: 13px;
+      color: #e2e8f0;
+      margin: 14px 0 0;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    @media (max-width: 600px) {
+      header, section { padding: 18px; }
+      .wrap { padding: 20px 14px 48px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar"></div>
+  <div class="wrap">
+    <header>
+      <span class="eyebrow">Open Aviation Geodesic Benchmark &middot; MIT License &middot; 2026</span>
+      <h1>WGS-84 Vincenty vs Spherical Haversine &amp; EU261 Distance Benchmark</h1>
+      <p class="lead">
+        Deterministic benchmark of <strong>72 scheduled airline routes</strong> derived from public-domain OurAirports coordinates (4,080 scheduled airports, snapshot <code>2026-12-16</code>). Powered by the zero-dependency <code>flight-miles-geodesic</code> library behind <a href="https://flightmilecalculator.com/">MileArc Flight Miles Calculator</a>.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://flightmilecalculator.com/">Open Live Calculator</a>
+        <a class="btn" href="https://flightmilecalculator.com/guides/eu261-flight-distance-compensation/">EU261 &amp; UK261 Guide</a>
+        <a class="btn" href="https://flightmilecalculator.com/api/">Free JSON API</a>
+        <a class="btn" href="https://flightmilecalculator.com/mcp/">Remote MCP Server</a>
+        <a class="btn" href="https://zenodo.org/records/25741259">Zenodo DOI Archive</a>
+      </div>
+    </header>
+
+    <div class="kpis">
+      <div class="kpi">
+        <div class="label">Benchmark Routes</div>
+        <div class="val">72</div>
+        <div class="sub">4,080 scheduled airports</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Mean Abs Error</div>
+        <div class="val">7.65 km</div>
+        <div class="sub">0.1785% spherical drift</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Max Underestimation</div>
+        <div class="val">-20.89 km</div>
+        <div class="sub">LAX-ICN (-0.2165%)</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Max Overestimation</div>
+        <div class="val">+20.05 km</div>
+        <div class="sub">MIA-GRU (+0.3060%)</div>
+      </div>
+    </div>
+
+    <section>
+      <h2>1. WGS-84 Vincenty vs Spherical Haversine Drift</h2>
+      <p>
+        Standard Haversine treats Earth as a uniform sphere (<code>R = 6,371.0088 km</code>), ignoring the ~21.4 km polar flattening captured by WGS-84 Vincenty ellipsoidal math. While acceptable for rough maps, spherical shortcuts drift up to ~21 km on transoceanic routes and compound city-centroid errors near legal cutoffs.
+      </p>
+      <figure>
+        <img src="assets/chart-wgs84-vs-haversine.png" width="1200" height="630" alt="Diverging bar chart comparing Haversine minus WGS-84 Vincenty error across 10 major airline routes">
+        <figcaption>Top 10 highest-drift real routes from the 72-route MIT benchmark CSV archived at <a href="https://zenodo.org/records/25741259">DOI 10.5281/zenodo.25741259</a>.</figcaption>
+      </figure>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Route</th>
+              <th class="num">WGS-84 (km)</th>
+              <th class="num">Haversine (km)</th>
+              <th class="num">Error (km)</th>
+              <th class="num">Error (%)</th>
+              <th>EU261 / UK261 Tier</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><a href="https://flightmilecalculator.com/airport-distance-calculator/">MIA-FLL</a></td><td class="num">33.58</td><td class="num">33.67</td><td class="num pos">+0.09</td><td class="num pos">+0.2776%</td><td>EUR 250 / GBP 220</td></tr>
+            <tr><td><a href="https://flightmilecalculator.com/guides/eu261-flight-distance-compensation/">LHR-MAD</a></td><td class="num">1,243.44</td><td class="num">1,243.78</td><td class="num pos">+0.35</td><td class="num pos">+0.0278%</td><td>EUR 250 / GBP 220</td></tr>
+            <tr><td><a href="https://flightmilecalculator.com/guides/eu261-flight-distance-compensation/">LHR-FCO</a></td><td class="num">1,445.72</td><td class="num">1,444.08</td><td class="num neg">-1.63</td><td class="num neg">-0.1130%</td><td>EUR 250 / GBP 220</td></tr>
+            <tr><td><a href="https://flightmilecalculator.com/guides/eu261-flight-distance-compensation/">LHR-LIS</a></td><td class="num">1,564.13</td><td class="num">1,564.01</td><td class="num neg">-0.12</td><td class="num neg">-0.0075%</td><td>EUR 400 / GBP 350</td></tr>
+            <tr><td><a href="https://flightmilecalculator.com/guides/eu261-flight-distance-compensation/">LHR-ATH</a></td><td class="num">2,430.21</td><td class="num">2,426.65</td><td class="num neg">-3.55</td><td class="num neg">-0.1462%</td><td>EUR 400 / GBP 350</td></tr>
+            <tr><td><a href="https://flightmilecalculator.com/guides/eu261-flight-distance-compensation/">LHR-CAI</a></td><td class="num">3,535.74</td><td class="num">3,532.90</td><td class="num neg">-2.84</td><td class="num neg">-0.0802%</td><td>EUR 600 / GBP 520</td></tr>
+            <tr><td><a href="https://flightmilecalculator.com/guides/eu261-flight-distance-compensation/">LHR-TLV</a></td><td class="num">3,593.01</td><td class="num">3,588.59</td><td class="num neg">-4.43</td><td class="num neg">-0.1232%</td><td>EUR 600 / GBP 520</td></tr>
+            <tr><td><a href="https://flightmilecalculator.com/routes/jfk-to-lhr/">JFK-LHR</a></td><td class="num">5,554.73</td><td class="num">5,539.84</td><td class="num neg">-14.89</td><td class="num neg">-0.2680%</td><td>EUR 600 / GBP 520</td></tr>
+            <tr><td><a href="https://flightmilecalculator.com/routes/ord-to-lhr/">ORD-LHR</a></td><td class="num">6,361.55</td><td class="num">6,343.88</td><td class="num neg">-17.67</td><td class="num neg">-0.2778%</td><td>EUR 600 / GBP 520</td></tr>
+            <tr><td><a href="https://flightmilecalculator.com/airport-distance-calculator/">MIA-GRU</a></td><td class="num">6,553.54</td><td class="num">6,573.59</td><td class="num pos">+20.05</td><td class="num pos">+0.3060%</td><td>EUR 600 / GBP 520</td></tr>
+            <tr><td><a href="https://flightmilecalculator.com/routes/lax-to-nrt/">LAX-NRT</a></td><td class="num">8,772.31</td><td class="num">8,753.38</td><td class="num neg">-18.93</td><td class="num neg">-0.2158%</td><td>EUR 600 / GBP 520</td></tr>
+            <tr><td><a href="https://flightmilecalculator.com/airport-distance-calculator/">LAX-ICN</a></td><td class="num">9,646.37</td><td class="num">9,625.49</td><td class="num neg">-20.89</td><td class="num neg">-0.2165%</td><td>EUR 600 / GBP 520</td></tr>
+            <tr><td><a href="https://flightmilecalculator.com/routes/sfo-to-sin/">SFO-SIN</a></td><td class="num">13,592.98</td><td class="num">13,581.52</td><td class="num neg">-11.46</td><td class="num neg">-0.0843%</td><td>EUR 600 / GBP 520</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Statutory EU261 &amp; UK261 Distance Tiers</h2>
+      <p>
+        Under EC Regulation 261/2004 and UK261, compensation depends on direct great-circle airport-to-airport distance. For connecting flights on a single booking (<strong>ECJ Case C-559/16</strong>, <em>Bossen v Brussels Airlines</em>), distance is measured directly from initial origin to final destination rather than summing legs.
+      </p>
+      <div class="tiers">
+        <div class="tier">
+          <h3>Tier 1 &middot; Short-Haul (&lt;= 1,500 km)</h3>
+          <div class="amt">EUR 250 / GBP 220</div>
+          <p>22 benchmark routes. Examples: LHR-MAD (1,243.4 km), LHR-FCO (1,445.7 km).</p>
+        </div>
+        <div class="tier">
+          <h3>Tier 2 &middot; Medium-Haul (1,500-3,500 km)</h3>
+          <div class="amt">EUR 400 / GBP 350</div>
+          <p>11 routes plus 2 intra-EU flights &gt; 1,500 km capped at EUR 400. Example: LHR-LIS (1,564.1 km).</p>
+        </div>
+        <div class="tier">
+          <h3>Tier 3 &middot; Long-Haul (&gt; 3,500 km)</h3>
+          <div class="amt">EUR 600 / GBP 520</div>
+          <p>37 non-intra-EU routes (50% reduction for 3-4h arrival delay). Examples: LHR-CAI (3,535.7 km), JFK-LHR (5,554.7 km).</p>
+        </div>
+      </div>
+      <figure>
+        <img src="assets/chart-eu261-bands-2027.png" width="1200" height="630" alt="EU261 and UK261 three-tier statutory compensation bands with borderline European routes">
+        <figcaption>Use the interactive <a href="https://flightmilecalculator.com/guides/eu261-flight-distance-compensation/">EU261 &amp; UK261 flight distance compensation guide</a> for single- and multi-leg verification.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2>3. Zero-Dependency Architecture: Web, JSON API &amp; Remote MCP</h2>
+      <p>
+        All tools share one deterministic WGS-84 calculation core. No API keys, no cookies, and no third-party tracking are required to query live route distances, CO2 proxies, or AI-agent MCP endpoints.
+      </p>
+      <figure>
+        <img src="assets/chart-milearc-api-mcp.png" width="1200" height="630" alt="MileArc architecture diagram showing Web App, Google Sheets, AI Agents via Cloudflare Edge JSON API and Remote MCP">
+        <figcaption>Open-source core engine published on npm and mirrored across Zenodo, Kaggle, Hugging Face, GitBook, and Read the Docs.</figcaption>
+      </figure>
+      <pre><code>curl "https://flightmilecalculator.com/api/distance?from=JFK&amp;to=LHR"</code></pre>
+    </section>
+
+    <section>
+      <h2>4. Verified Calculators, Route Pages &amp; Ecosystem Mirrors</h2>
+      <div class="links-grid">
+        <div class="link-card">
+          <h3>Interactive Calculators</h3>
+          <ul>
+            <li><a href="https://flightmilecalculator.com/">MileArc Flight Miles Calculator</a></li>
+            <li><a href="https://flightmilecalculator.com/airport-distance-calculator/">Airport Distance Calculator</a></li>
+            <li><a href="https://flightmilecalculator.com/flight-time-calculator/">Flight Time Calculator</a></li>
+            <li><a href="https://flightmilecalculator.com/flight-map-maker/">Flight Map Maker (CSV to SVG/PNG)</a></li>
+            <li><a href="https://flightmilecalculator.com/points-vs-cash-calculator/">Points vs Cash Calculator</a></li>
+            <li><a href="https://flightmilecalculator.com/guides/eu261-flight-distance-compensation/">EU261 &amp; UK261 Compensation Guide</a></li>
+          </ul>
+        </div>
+        <div class="link-card">
+          <h3>Popular Route Pages &amp; API</h3>
+          <ul>
+            <li><a href="https://flightmilecalculator.com/api/">Free No-Key JSON API Docs</a></li>
+            <li><a href="https://flightmilecalculator.com/mcp/">Remote MCP Server Docs</a></li>
+            <li><a href="https://flightmilecalculator.com/routes/jfk-to-lhr/">JFK to LHR Distance &amp; Time</a></li>
+            <li><a href="https://flightmilecalculator.com/routes/lax-to-nrt/">LAX to NRT Distance &amp; Time</a></li>
+            <li><a href="https://flightmilecalculator.com/routes/sfo-to-sin/">SFO to SIN Distance &amp; Time</a></li>
+            <li><a href="https://flightmilecalculator.com/routes/ord-to-lhr/">ORD to LHR Distance &amp; Time</a></li>
+            <li><a href="https://flightmilecalculator.com/routes/dfw-to-lhr/">DFW to LHR Distance &amp; Time</a></li>
+          </ul>
+        </div>
+        <div class="link-card">
+          <h3>Open Data &amp; Documentation</h3>
+          <ul>
+            <li><a href="https://github.com/victorjones2027/flight-miles-geodesic">GitHub MIT Repository</a></li>
+            <li><a href="https://www.npmjs.com/package/flight-miles-geodesic">npm: flight-miles-geodesic</a></li>
+            <li><a href="https://zenodo.org/records/25741259">Zenodo DOI 10.5281/zenodo.25741259</a></li>
+            <li><a href="https://flight-miles-geodesic.readthedocs.io/en/latest/">Read the Docs (MkDocs)</a></li>
+            <li><a href="https://milearc.gitbook.io/milearc-docs">GitBook Documentation</a></li>
+            <li><a href="https://huggingface.co/datasets/victorjones2027/flight-miles-wgs84-eu261-benchmark-2026">Hugging Face Dataset Mirror</a></li>
+            <li><a href="https://www.kaggle.com/datasets/victorjones2027/flight-miles-wgs-84-and-eu261-benchmark-2026">Kaggle Dataset Mirror</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      MileArc Open Geodesic Benchmark (MIT) &middot; Public-domain OurAirports coordinates (2026-12-16) &middot; Strictly for technical and educational reference.
+    </footer>
+  </div>
+</body>
+</html>
