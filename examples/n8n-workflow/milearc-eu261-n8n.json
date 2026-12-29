@@ -1,0 +1,125 @@
+{
+  "name": "MileArc EU261 Flight Distance & Compensation Tier Checker",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "11111111-1111-4111-8111-111111111101",
+      "name": "When clicking Execute Workflow",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "a1",
+              "name": "from",
+              "value": "JFK",
+              "type": "string"
+            },
+            {
+              "id": "a2",
+              "name": "to",
+              "value": "LHR",
+              "type": "string"
+            },
+            {
+              "id": "a3",
+              "name": "cabin",
+              "value": "economy",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "11111111-1111-4111-8111-111111111102",
+      "name": "Set Flight Route",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [440, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://flightmilecalculator.com/api/distance",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "from",
+              "value": "={{ $json.from }}"
+            },
+            {
+              "name": "to",
+              "value": "={{ $json.to }}"
+            },
+            {
+              "name": "cabin",
+              "value": "={{ $json.cabin }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "11111111-1111-4111-8111-111111111103",
+      "name": "MileArc Distance API (No Key)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [680, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const data = $input.first().json;\nconst km = Math.round(data.eu261?.directKm ?? data.distance?.kilometers ?? 0);\nlet band = 'Short-haul <= 1,500 km';\nlet eur = 250;\nlet gbp = 220;\nif (km > 3500) {\n  band = 'Long-haul > 3,500 km';\n  eur = 600;\n  gbp = 520;\n} else if (km > 1500) {\n  band = 'Medium-haul 1,500-3,500 km';\n  eur = 400;\n  gbp = 350;\n}\nreturn [{\n  json: {\n    route: data.route,\n    directKm: km,\n    miles: data.distance?.statuteMiles,\n    nauticalMiles: data.distance?.nauticalMiles,\n    estimatedFlightTime: data.flightTime?.estimatedFormatted,\n    co2KgProxy: data.emissionsProxy?.co2Kg,\n    eu261Band: band,\n    eu261MaxEur: eur,\n    uk261MaxGbp: gbp,\n    touchesEu: data.eu261?.touchesEu,\n    touchesUk: data.eu261?.touchesUk,\n    note: 'Verify claim eligibility directly with the airline, EU NEB, or UK CAA.',\n    source: 'https://flightmilecalculator.com/guides/eu261-flight-distance-compensation/'\n  }\n}];"
+      },
+      "id": "11111111-1111-4111-8111-111111111104",
+      "name": "Classify EU261 & UK261 Tier",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [920, 300]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "s1",
+              "name": "summary",
+              "value": "={{ $json.route }} is {{ $json.directKm }} km ({{ $json.miles }} mi) - {{ $json.eu261Band }} (up to EUR {{ $json.eu261MaxEur }} / GBP {{ $json.uk261MaxGbp }}). Est. time: {{ $json.estimatedFlightTime }}.",
+              "type": "string"
+            }
+          ]
+        },
+        "includeOtherFields": true,
+        "options": {}
+      },
+      "id": "11111111-1111-4111-8111-111111111105",
+      "name": "Format Compensation Summary",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [1160, 300]
+    }
+  ],
+  "connections": {
+    "When clicking Execute Workflow": {
+      "main": [[{"node": "Set Flight Route", "type": "main", "index": 0}]]
+    },
+    "Set Flight Route": {
+      "main": [[{"node": "MileArc Distance API (No Key)", "type": "main", "index": 0}]]
+    },
+    "MileArc Distance API (No Key)": {
+      "main": [[{"node": "Classify EU261 & UK261 Tier", "type": "main", "index": 0}]]
+    },
+    "Classify EU261 & UK261 Tier": {
+      "main": [[{"node": "Format Compensation Summary", "type": "main", "index": 0}]]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "meta": {
+    "description": "Free zero-key n8n workflow using MileArc WGS-84 Vincenty API (https://flightmilecalculator.com/api/) and EU261/UK261 distance tiers."
+  }
+}
