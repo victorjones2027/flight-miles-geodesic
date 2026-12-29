@@ -1,0 +1,166 @@
+{
+  "info": {
+    "name": "MileArc Free Flight Distance & EU261 API v1",
+    "description": "Free, zero-key, CORS-enabled HTTP API & remote Streamable HTTP MCP server for WGS-84 Vincenty flight distance (mi/km/nm), block time, ICAO v13.1 proxy CO2, EU261/UK261 distance bands, and aircraft range checks across 4,080 OurAirports scheduled airports.\n\nDocs: https://flightmilecalculator.com/api/\nCalculator: https://flightmilecalculator.com/\nMCP: https://flightmilecalculator.com/mcp/\nZenodo DOI: https://zenodo.org/records/25741259",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://flightmilecalculator.com",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET JFK to LHR Distance (EU261 / UK261 Tier)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/distance?from=JFK&to=LHR",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "distance"
+          ],
+          "query": [
+            {
+              "key": "from",
+              "value": "JFK"
+            },
+            {
+              "key": "to",
+              "value": "LHR"
+            }
+          ]
+        },
+        "description": "Single-leg transatlantic WGS-84 Vincenty lookup returning 3,452 mi / 5,555 km, 6h 55m est., 333 kg Economy CO2 proxy, and EU261 EUR 600 / UK261 GBP 520 band."
+      }
+    },
+    {
+      "name": "GET LAX to NRT Round-Trip Business CO2",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/distance?from=LAX&to=NRT&rt=1&cabin=business",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "distance"
+          ],
+          "query": [
+            {
+              "key": "from",
+              "value": "LAX"
+            },
+            {
+              "key": "to",
+              "value": "NRT"
+            },
+            {
+              "key": "rt",
+              "value": "1"
+            },
+            {
+              "key": "cabin",
+              "value": "business"
+            }
+          ]
+        },
+        "description": "Computes round-trip (`rt=1`) transpacific distance and business-class ICAO v13.1 CO2 emissions proxy."
+      }
+    },
+    {
+      "name": "GET Multi-Leg Route (SFO-EWR-LHR)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/distance?route=SFO-EWR-LHR&fare=900&cabin=economy",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "distance"
+          ],
+          "query": [
+            {
+              "key": "route",
+              "value": "SFO-EWR-LHR"
+            },
+            {
+              "key": "fare",
+              "value": "900"
+            },
+            {
+              "key": "cabin",
+              "value": "economy"
+            }
+          ]
+        },
+        "description": "Multi-leg route notation using `route` parameter with optional `fare` (USD)."
+      }
+    },
+    {
+      "name": "POST MCP Initialize",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 1,\n  \"method\": \"initialize\",\n  \"params\": {\n    \"protocolVersion\": \"2024-11-05\",\n    \"capabilities\": {},\n    \"clientInfo\": { \"name\": \"postman-demo\", \"version\": \"1.0.0\" }\n  }\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/mcp",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "mcp"
+          ]
+        },
+        "description": "Remote Streamable HTTP MCP initialization handshake for `com.flightmilecalculator/milearc`."
+      }
+    },
+    {
+      "name": "POST MCP List Tools",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"id\": 2,\n  \"method\": \"tools/list\",\n  \"params\": {}\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/mcp",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "mcp"
+          ]
+        },
+        "description": "Lists the 3 live MCP tools: `calculate_flight_distance`, `find_nearest_airports`, and `check_aircraft_range`."
+      }
+    }
+  ]
+}

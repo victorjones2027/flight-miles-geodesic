@@ -1,0 +1,295 @@
+openapi: 3.1.0
+info:
+  title: MileArc Free Flight Distance & EU261 API
+  version: 1.0.0
+  description: >-
+    Free, no-key, CORS-enabled HTTP API for deterministic WGS-84 Vincenty great-circle
+    flight distance (mi, km, nm), initial and final true bearings, estimated block flight time,
+    ICAO v13.1 proxy CO2 emissions, one-way economy award benchmarks, and statutory
+    EU261 / UK261 distance bands across 4,080 public-domain OurAirports scheduled airports.
+  contact:
+    name: MileArc
+    url: https://flightmilecalculator.com/api/
+    email: support@flightmilecalculator.com
+  license:
+    name: MIT (geodesic engine)
+    url: https://github.com/victorjones2027/flight-miles-geodesic/blob/main/LICENSE
+servers:
+  - url: https://flightmilecalculator.com
+    description: Production Cloudflare Edge
+paths:
+  /api/distance:
+    get:
+      operationId: getFlightDistance
+      summary: Compute flight distance, time, CO2 proxy, EU261 band, and award benchmarks
+      description: >-
+        Provide either `from` and `to` (IATA codes) or `route` (hyphen-separated multi-leg
+        notation such as `SFO-EWR-LHR`). No API key or authentication is required.
+      parameters:
+        - name: from
+          in: query
+          required: false
+          description: Origin 3-letter IATA airport code (e.g., JFK). Required if `route` is omitted.
+          schema:
+            type: string
+            example: JFK
+        - name: to
+          in: query
+          required: false
+          description: Destination 3-letter IATA airport code (e.g., LHR). Required if `route` is omitted.
+          schema:
+            type: string
+            example: LHR
+        - name: route
+          in: query
+          required: false
+          description: Hyphen-separated single- or multi-leg IATA route (e.g., SFO-EWR-LHR).
+          schema:
+            type: string
+            example: SFO-EWR-LHR
+        - name: rt
+          in: query
+          required: false
+          description: Round-trip toggle (`1`, `true`, or `yes` for round-trip; defaults to one-way).
+          schema:
+            type: string
+            enum: ["0", "1", "true", "false", "yes", "no"]
+            default: "0"
+        - name: cabin
+          in: query
+          required: false
+          description: Cabin class used for CO2 emissions proxy (note exact case sensitivity).
+          schema:
+            type: string
+            enum: [economy, premiumEconomy, business, first]
+            default: economy
+        - name: fare
+          in: query
+          required: false
+          description: Optional ticket fare in USD (0 to 50000, default 500).
+          schema:
+            type: number
+            minimum: 0
+            maximum: 50000
+            default: 500
+      responses:
+        "200":
+          description: Calculated geodesic route metrics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DistanceResponse"
+              example:
+                route: JFK-LHR
+                roundTrip: false
+                cabin: economy
+                origin:
+                  code: JFK
+                  name: John F. Kennedy International Airport
+                  city: New York
+                  country: US
+                  lat: 40.6394
+                  lon: -73.7793
+                destination:
+                  code: LHR
+                  name: London Heathrow Airport
+                  city: London
+                  country: GB
+                  lat: 51.4707
+                  lon: -0.4599
+                distance:
+                  model: WGS-84 Vincenty ellipsoid
+                  statuteMiles: 3452
+                  statuteMilesExact: 3451.5
+                  kilometers: 5555
+                  kilometersExact: 5554.7
+                  nauticalMiles: 2999
+                  nauticalMilesExact: 2999.3
+                  initialBearing: 051 deg NE
+                  finalBearing: 108 deg E
+                flightTime:
+                  estimatedFormatted: 6h 55m
+                  jetStreamActive: true
+                  eastboundEstimate: 6h 30m
+                  westboundEstimate: 7h 24m
+                  note: Estimated zero-wind baseline + ~30 min taxi/climb/approach; seasonal wind spread is indicative.
+                emissionsProxy:
+                  methodology: ICAO Carbon Emissions Methodology v13.1 (proxy)
+                  co2Kg: 333
+                  co2Lbs: 734
+                eu261:
+                  directKm: 5555
+                  touchesEu: false
+                  touchesUk: true
+                  euAmountEur: 600
+                  ukAmountGbp: 520
+        "400":
+          description: Missing route parameters
+        "404":
+          description: Unknown IATA airport code(s)
+        "503":
+          description: Airport dataset temporarily unavailable
+  /api/mcp:
+    post:
+      operationId: invokeMcpJsonRpc
+      summary: Remote Streamable HTTP MCP Server (JSON-RPC 2.0)
+      description: >-
+        Stateless Model Context Protocol endpoint (`com.flightmilecalculator/milearc`, v1.0.0)
+        exposing `calculate_flight_distance`, `find_nearest_airports`, and `check_aircraft_range`.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [jsonrpc, id, method]
+              properties:
+                jsonrpc:
+                  type: string
+                  const: "2.0"
+                id:
+                  oneOf:
+                    - type: integer
+                    - type: string
+                method:
+                  type: string
+                  example: tools/list
+                params:
+                  type: object
+            examples:
+              initialize:
+                summary: MCP Initialize handshake
+                value:
+                  jsonrpc: "2.0"
+                  id: 1
+                  method: initialize
+                  params:
+                    protocolVersion: "2024-11-05"
+                    capabilities: {}
+                    clientInfo:
+                      name: example-client
+                      version: "1.0.0"
+              toolsList:
+                summary: List available MCP tools
+                value:
+                  jsonrpc: "2.0"
+                  id: 2
+                  method: tools/list
+                  params: {}
+      responses:
+        "200":
+          description: JSON-RPC 2.0 response payload
+          content:
+            application/json:
+              schema:
+                type: object
+components:
+  schemas:
+    Airport:
+      type: object
+      properties:
+        code:
+          type: string
+        name:
+          type: string
+        city:
+          type: string
+        country:
+          type: string
+        lat:
+          type: number
+        lon:
+          type: number
+    DistanceResponse:
+      type: object
+      properties:
+        route:
+          type: string
+        roundTrip:
+          type: boolean
+        cabin:
+          type: string
+        origin:
+          $ref: "#/components/schemas/Airport"
+        destination:
+          $ref: "#/components/schemas/Airport"
+        distance:
+          type: object
+          properties:
+            model:
+              type: string
+            statuteMiles:
+              type: integer
+            statuteMilesExact:
+              type: number
+            kilometers:
+              type: integer
+            kilometersExact:
+              type: number
+            nauticalMiles:
+              type: integer
+            nauticalMilesExact:
+              type: number
+            initialBearing:
+              type: string
+            finalBearing:
+              type: string
+        flightTime:
+          type: object
+          properties:
+            estimatedFormatted:
+              type: string
+            jetStreamActive:
+              type: boolean
+            eastboundEstimate:
+              type: string
+            westboundEstimate:
+              type: string
+            note:
+              type: string
+        emissionsProxy:
+          type: object
+          properties:
+            methodology:
+              type: string
+            co2Kg:
+              type: integer
+            co2Lbs:
+              type: integer
+        eu261:
+          type: object
+          properties:
+            directKm:
+              type: integer
+            touchesEu:
+              type: boolean
+            touchesUk:
+              type: boolean
+            euAmountEur:
+              type: integer
+            ukAmountGbp:
+              type: integer
+        awardsOneWayEconomy:
+          type: object
+          properties:
+            aeroplanPartnerPoints:
+              type: integer
+            aeroplanZone:
+              type: string
+            qantasPoints:
+              type: integer
+            qantasZone:
+              type: integer
+            atmosStartingPoints:
+              type: integer
+        source:
+          type: object
+          properties:
+            service:
+              type: string
+            docs:
+              type: string
+            webCalculator:
+              type: string
+            notice:
+              type: string
