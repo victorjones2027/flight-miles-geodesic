@@ -38,6 +38,16 @@ console.log(classifyEu261Band(trip.directOriginToDestKm));
 // => { km: 5239, band: 'Long-haul > 3,500 km', eu261Eur: 600, uk261Gbp: 520, ... }
 ```
 
+## Benchmarks & Architecture
+
+![WGS-84 Vincenty vs Spherical Haversine Error](docs/assets/chart-wgs84-vs-haversine.png)
+
+![EU261 and UK261 Statutory Distance Tiers 2027](docs/assets/chart-eu261-bands-2027.png)
+
+![MileArc Zero-Dependency API and MCP Architecture](docs/assets/chart-milearc-api-mcp.png)
+
+Permanent open benchmark archive: [Zenodo DOI 10.5281/zenodo.25741259](https://zenodo.org/records/25741259) · [Kaggle](https://www.kaggle.com/datasets/victorjones2027/flight-miles-wgs-84-and-eu261-benchmark-2026) · [Hugging Face](https://huggingface.co/datasets/victorjones2027/flight-miles-wgs84-eu261-benchmark-2026) · [GitBook Docs](https://milearc.gitbook.io/milearc-docs).
+
 ## Run Tests
 
 ```bash

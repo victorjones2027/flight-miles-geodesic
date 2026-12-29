@@ -7,6 +7,14 @@ This benchmark compares the WGS-84 Vincenty inverse ellipsoidal solver against t
 - **Interactive Calculator**: [MileArc Flight Miles Calculator](https://flightmilecalculator.com/)
 - **Live HTTP API**: [https://flightmilecalculator.com/api/](https://flightmilecalculator.com/api/)
 
+## Visual Summary
+
+![WGS-84 Vincenty vs Spherical Haversine Error](assets/chart-wgs84-vs-haversine.png)
+
+![EU261 and UK261 Statutory Distance Tiers 2027](assets/chart-eu261-bands-2027.png)
+
+![MileArc Zero-Dependency API and MCP Architecture](assets/chart-milearc-api-mcp.png)
+
 ## Summary Metrics (72 Routes)
 
 | Metric | Value |
