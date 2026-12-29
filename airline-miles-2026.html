@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Top 20 International Flight Distances, Block Times &amp; Airline Miles (2026) | MileArc</title>
+  <meta name="description" content="WGS-84 Vincenty great-circle distance (mi, km, nm), estimated block flight time, and EU261 tiers across 20 major long-haul international airline routes.">
+  <link rel="canonical" href="https://victorjones2027.github.io/flight-miles-geodesic/airline-miles-2026.html">
+  <style>
+    :root { --bg:#0f141a; --surface:#161d26; --surface-2:#1c2430; --border:#2e3a48; --text:#f2f4f7; --muted:#a0aec0; --gold:#d6b25e; --teal:#40c4aa; --blue:#60a5fa; }
+    * { box-sizing: border-box; }
+    html, body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.6; }
+    a { color:var(--gold); text-decoration:none; border-bottom:1px solid rgba(214,178,94,0.35); }
+    a:hover { color:#fff; border-bottom-color:var(--gold); }
+    .topbar { height:5px; background:linear-gradient(90deg,var(--gold),var(--blue),var(--teal)); }
+    .wrap { max-width:1020px; margin:0 auto; padding:30px 20px 60px; }
+    .nav { font-size:14px; margin-bottom:18px; color:var(--muted); }
+    header, section { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:24px; margin-bottom:22px; }
+    h1 { margin:0 0 10px; font-size:clamp(24px,3.6vw,34px); line-height:1.2; color:#fff; }
+    h2 { margin:0 0 10px; font-size:20px; color:#fff; border-bottom:1px solid var(--border); padding-bottom:8px; }
+    p { margin:8px 0 12px; color:#d8dee6; }
+    .table-wrap { overflow-x:auto; margin-top:12px; }
+    table { width:100%; border-collapse:collapse; font-size:14px; min-width:600px; }
+    th, td { padding:9px 12px; text-align:left; border-bottom:1px solid var(--border); }
+    th { color:var(--muted); font-size:12px; text-transform:uppercase; background:var(--surface-2); }
+    td.num, th.num { text-align:right; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+    ul { margin:8px 0; padding-left:20px; }
+    li { margin:6px 0; }
+    footer { text-align:center; color:var(--muted); font-size:13px; margin-top:20px; }
+  </style>
+</head>
+<body>
+  <div class="topbar"></div>
+  <div class="wrap">
+    <div class="nav">
+      <a href="./index.html">&larr; Benchmark Home</a> &middot;
+      <a href="./eu261.html">EU261 Borderline Study</a> &middot;
+      <a href="https://flightmilecalculator.com/">MileArc Live Calculator</a>
+    </div>
+    <header>
+      <h1>Top 20 Long-Haul International Flight Distances &amp; Block Times (2026)</h1>
+      <p>Exact WGS-84 Vincenty great-circle distances (statute miles, kilometers, nautical miles) and estimated commercial jet block times across the 20 longest scheduled routes in our 72-route <a href="https://zenodo.org/records/25741259">Zenodo DOI benchmark</a> (OurAirports 4,080 scheduled airports, snapshot <code>2026-12-16</code>).</p>
+    </header>
+
+    <section>
+      <h2>1. Top 20 Longest Routes (WGS-84 Verified)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Route</th><th class="num">Statute mi</th><th class="num">Kilometers</th><th class="num">Nautical nm</th><th class="num">Est. Block</th><th>EU261 Top Tier</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><a href="https://flightmilecalculator.com/routes/sfo-to-sin/">SFO-SIN</a></td><td class="num">8,446.29</td><td class="num">13,592.98</td><td class="num">7,339.62</td><td class="num">15h 51m</td><td>EUR 600</td></tr>
+            <tr><td><a href="https://flightmilecalculator.com/routes/lax-to-syd/">LAX-SYD</a></td><td class="num">7,487.97</td><td class="num">12,050.71</td><td class="num">6,506.86</td><td class="num">14h 07m</td><td>EUR 600</td></tr>
+            <tr><td><a href="https://flightmilecalculator.com/routes/jfk-to-dxb/">JFK-DXB</a></td><td class="num">6,849.09</td><td class="num">11,022.55</td><td class="num">5,951.70</td><td class="num">12h 57m</td><td>EUR 600</td></tr>
+            <tr><td><a href="https://flightmilecalculator.com/routes/lhr-to-sin/">LHR-SIN</a></td><td class="num">6,765.35</td><td class="num">10,887.78</td><td class="num">5,878.93</td><td class="num">12h 48m</td><td>EUR 600</td></tr>
+            <tr><td><a href="https://flightmilecalculator.com/airport-distance-calculator/">LAX-PVG</a></td><td class="num">6,484.55</td><td class="num">10,435.87</td><td class="num">5,634.92</td><td class="num">12h 17m</td><td>EUR 600</td></tr>
+            <tr><td><a href="https://flightmilecalculator.com/airport-distance-calculator/">LAX-ICN</a></td><td class="num">5,993.98</td><td class="num">9,646.37</td><td class="num">5,208.63</td><td class="num">11h 24m</td><td>EUR 600</td></tr>
+            <tr><td><a href="https://flightmilecalculator.com/routes/sfo-to-icn/">SFO-ICN</a></td><td class="num">5,658.27</td><td class="num">9,106.10</td><td class="num">4,916.90</td><td class="num">10h 47m</td><td>EUR 600</td></tr>
+            <tr><td><a href="https://flightmilecalculator.com/routes/lax-to-nrt/">LAX-NRT</a></td><td class="num">5,450.86</td><td class="num">8,772.31</td><td class="num">4,736.67</td><td class="num">10h 25m</td><td>EUR 600</td></tr>
+            <tr><td><a href="https://flightmilecalculator.com/routes/sfo-to-nrt/">SFO-NRT</a></td><td class="num">5,123.69</td><td class="num">8,245.79</td><td class="num">4,452.37</td><td class="num">9h 49m</td><td>EUR 600</td></tr>
+            <tr><td><a href="https://flightmilecalculator.com/airport-distance-calculator/">JFK-IST</a></td><td class="num">4,999.43</td><td class="num">8,045.81</td><td class="num">4,344.39</td><td class="num">9h 35m</td><td>EUR 600</td></tr>
+            <tr><td><a href="https://flightmilecalculator.com/routes/dfw-to-lhr/">DFW-LHR</a></td><td class="num">4,750.36</td><td class="num">7,644.97</td><td class="num">4,127.95</td><td class="num">9h 08m</td><td>EUR 600</td></tr>
+            <tr><td><a href="https://flightmilecalculator.com/routes/jfk-to-fco/">JFK-FCO</a></td><td class="num">4,277.52</td><td class="num">6,884.00</td><td class="num">3,717.06</td><td class="num">8h 17m</td><td>EUR 600</td></tr>
+            <tr><td><a href="https://flightmilecalculator.com/routes/atl-to-lhr/">ATL-LHR</a></td><td class="num">4,210.70</td><td class="num">6,776.46</td><td class="num">3,659.00</td><td class="num">8h 09m</td><td>EUR 600</td></tr>
+            <tr><td><a href="https://flightmilecalculator.com/routes/iad-to-fra/">IAD-FRA</a></td><td class="num">4,080.74</td><td class="num">6,567.32</td><td class="num">3,546.07</td><td class="num">7h 55m</td><td>EUR 600</td></tr>
+            <tr><td><a href="https://flightmilecalculator.com/routes/mia-to-gru/">MIA-GRU</a></td><td class="num">4,072.18</td><td class="num">6,553.54</td><td class="num">3,538.63</td><td class="num">7h 54m</td><td>EUR 600</td></tr>
+            <tr><td><a href="https://flightmilecalculator.com/routes/ord-to-lhr/">ORD-LHR</a></td><td class="num">3,952.89</td><td class="num">6,361.55</td><td class="num">3,434.96</td><td class="num">7h 41m</td><td>EUR 600</td></tr>
+            <tr><td><a href="https://flightmilecalculator.com/routes/dfw-to-hnl/">DFW-HNL</a></td><td class="num">3,784.62</td><td class="num">6,090.75</td><td class="num">3,288.74</td><td class="num">7h 23m</td><td>EUR 600</td></tr>
+            <tr><td><a href="https://flightmilecalculator.com/guides/eu261-flight-distance-compensation/">DUB-ORD</a></td><td class="num">3,673.51</td><td class="num">5,911.94</td><td class="num">3,192.19</td><td class="num">7h 11m</td><td>EUR 600</td></tr>
+            <tr><td><a href="https://flightmilecalculator.com/routes/jfk-to-ams/">JFK-AMS</a></td><td class="num">3,643.34</td><td class="num">5,863.40</td><td class="num">3,165.98</td><td class="num">7h 07m</td><td>EUR 600</td></tr>
+            <tr><td><a href="https://flightmilecalculator.com/routes/jfk-to-cdg/">JFK-CDG</a></td><td class="num">3,634.90</td><td class="num">5,849.81</td><td class="num">3,158.64</td><td class="num">7h 07m</td><td>EUR 600</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Airline Miles, Award Charts &amp; Open Tools</h2>
+      <ul>
+        <li><a href="https://flightmilecalculator.com/award/avios-calculator/">British Airways Avios Calculator (Distance-Based)</a></li>
+        <li><a href="https://flightmilecalculator.com/award/aeroplan-award-calculator/">Air Canada Aeroplan Award Chart Calculator</a></li>
+        <li><a href="https://flightmilecalculator.com/award/atmos-award-calculator/">Alaska / Atmos Rewards Award Chart Calculator</a></li>
+        <li><a href="https://flightmilecalculator.com/airlines/american-airlines-miles-calculator/">American Airlines AAdvantage Miles Calculator</a></li>
+        <li><a href="https://flightmilecalculator.com/airlines/united-miles-calculator/">United MileagePlus Miles Calculator</a></li>
+        <li><a href="https://flightmilecalculator.com/airlines/delta-miles-calculator/">Delta SkyMiles Calculator</a></li>
+        <li><a href="https://flightmilecalculator.com/flight-time-calculator/">Duration of Flight Calculator</a></li>
+        <li><a href="https://flightmilecalculator.com/api/">Free No-Key JSON API Docs</a></li>
+        <li><a href="https://flight-miles-geodesic.readthedocs.io/en/latest/airline-mileage-programs/">Read the Docs: Airline Mileage Programs</a></li>
+        <li><a href="https://huggingface.co/spaces/victorjones2027/milearc-flight-distance-benchmark">Hugging Face Static Space</a></li>
+        <li><a href="https://github.com/victorjones2027/flight-miles-geodesic">GitHub MIT Repository</a></li>
+      </ul>
+    </section>
+    <footer>MileArc Open Geodesic Benchmark (MIT) &middot; Public-domain OurAirports coordinates (2026-12-16) &middot; Zero tracking, zero login.</footer>
+  </div>
+</body>
+</html>
