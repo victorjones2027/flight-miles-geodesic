@@ -11,3 +11,5 @@ theme:
 nav:
   - Home: index.md
   - EU261 & WGS-84 Benchmark: eu261-benchmark.md
+  - EU261 Distance Bands (14 Routes): eu261-distance-bands.md
+  - Airline Mileage Programs (2026): airline-mileage-programs.md
