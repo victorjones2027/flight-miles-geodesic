@@ -52,7 +52,18 @@ Permanent open benchmark archive: [Zenodo DOI 10.5281/zenodo.25741259](https://z
 
 ```bash
 node test.mjs
+go test -v ./...
 ```
+
+## Go Package (`pkg.go.dev`)
+
+This repository also ships a zero-dependency pure-Go implementation (`github.com/victorjones2027/flight-miles-geodesic`) mirroring the JavaScript WGS-84 Vincenty, block time, multi-leg route, and EU261/UK261 classification API:
+
+```bash
+go get github.com/victorjones2027/flight-miles-geodesic@v1.2.0
+```
+
+Documentation on [pkg.go.dev](https://pkg.go.dev/github.com/victorjones2027/flight-miles-geodesic) links directly to the [MileArc Calculator](https://flightmilecalculator.com/), [EU261 Guide](https://flightmilecalculator.com/guides/eu261-flight-distance-compensation/), [Free No-Key API](https://flightmilecalculator.com/api/), [Remote MCP Server](https://flightmilecalculator.com/mcp/), and the permanent [Zenodo Benchmark DOI 10.5281/zenodo.25741259](https://zenodo.org/records/25741259).
 
 ## License
 
