@@ -1,0 +1,105 @@
+openapi: 3.1.0
+info:
+  title: MileArc Flight Distance & EU261 API
+  description: >-
+    Free, zero-key, CORS-enabled HTTP API returning WGS-84 Vincenty great-circle
+    flight distance (mi, km, nm), bearings, block flight time, ICAO v13.1 proxy CO2,
+    and EU261/UK261 statutory distance tiers across 4,080+ OurAirports hubs.
+    Ready for direct import into Dify Custom Tools and OpenAI Custom GPT Actions.
+  version: 1.0.0
+servers:
+  - url: https://flightmilecalculator.com
+paths:
+  /api/distance:
+    get:
+      operationId: getFlightDistance
+      summary: Calculate flight distance, block time, CO2 proxy, and EU261 tier
+      description: Provide either `from` and `to` (IATA codes) or hyphen-separated `route` (e.g., `EDI-LHR-JFK`).
+      parameters:
+        - name: from
+          in: query
+          required: false
+          description: Origin 3-letter IATA airport code (e.g., JFK).
+          schema:
+            type: string
+        - name: to
+          in: query
+          required: false
+          description: Destination 3-letter IATA airport code (e.g., LHR).
+          schema:
+            type: string
+        - name: route
+          in: query
+          required: false
+          description: Single- or multi-leg IATA route separated by hyphens (e.g., EDI-LHR-JFK).
+          schema:
+            type: string
+        - name: rt
+          in: query
+          required: false
+          description: Round-trip flag (`1` for round-trip; omit or `0` for one-way).
+          schema:
+            type: string
+            enum: ["0", "1"]
+        - name: cabin
+          in: query
+          required: false
+          description: Cabin class for ICAO v13.1 proxy CO2 calculation.
+          schema:
+            type: string
+            enum: [economy, premiumEconomy, business, first]
+            default: economy
+      responses:
+        "200":
+          description: Successful flight distance calculation
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  route:
+                    type: string
+                  roundTrip:
+                    type: boolean
+                  cabin:
+                    type: string
+                  distance:
+                    type: object
+                    properties:
+                      model:
+                        type: string
+                      statuteMiles:
+                        type: number
+                      kilometers:
+                        type: number
+                      nauticalMiles:
+                        type: number
+                      initialBearing:
+                        type: string
+                      finalBearing:
+                        type: string
+                  flightTime:
+                    type: object
+                    properties:
+                      estimatedFormatted:
+                        type: string
+                      eastboundEstimate:
+                        type: string
+                      westboundEstimate:
+                        type: string
+                  emissionsProxy:
+                    type: object
+                    properties:
+                      co2Kg:
+                        type: number
+                      co2Lbs:
+                        type: number
+                  eu261:
+                    type: object
+                    properties:
+                      directKm:
+                        type: number
+                      touchesEu:
+                        type: boolean
+                      touchesUk:
+                        type: boolean

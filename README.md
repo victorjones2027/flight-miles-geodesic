@@ -56,6 +56,12 @@ Install the MileArc WGS-84 & EU261 skill directly into Claude Code, Codex, or Cu
 npx skills add victorjones2027/flight-miles-geodesic
 ```
 
+## Integrations (Cline MCP, Dify, Custom GPT & Open WebUI)
+
+- **Cline MCP Marketplace**: see [`llms-install.md`](llms-install.md) for zero-key Streamable HTTP setup (`https://flightmilecalculator.com/api/mcp`).
+- **Dify / OpenAI Custom GPT Actions**: import [`examples/dify-custom-gpt/milearc-openapi.yaml`](examples/dify-custom-gpt/milearc-openapi.yaml) (OpenAPI 3.1, zero auth).
+- **Open WebUI Single-File Tool**: import [`examples/open-webui-tool/milearc_distance_tool.py`](examples/open-webui-tool/milearc_distance_tool.py).
+
 ## Run Tests
 
 ```bash
