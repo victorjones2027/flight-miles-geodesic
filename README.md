@@ -1,5 +1,7 @@
 # flight-miles-geodesic
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-victorjones2027-flight-miles-geodesic-4c8b3cec/badge.svg)](https://www.tensorblock.co/mcp/servers/github-victorjones2027-flight-miles-geodesic-4c8b3cec)
+
 Zero-dependency JavaScript (ESM) library for computing aviation **WGS-84 Vincenty great-circle flight distance** (statute miles, kilometers, nautical miles), initial true bearing, estimated block flight time, multi-leg stopover detour, and **EU261 / UK261** flight delay compensation distance tiers.
 
 > **Live Web Calculator:** Try the interactive 4,080-airport great-circle map, 2026 airline mileage earning comparison, fixed partner award charts, and EU261/UK261 distance lookup at **[MileArc — Flight Miles Calculator](https://flightmilecalculator.com/)** (and the dedicated **[EU261 & UK261 Distance Calculator](https://flightmilecalculator.com/guides/eu261-flight-distance-compensation/)**).
