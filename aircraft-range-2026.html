@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boeing 787-9 vs Airbus A350 Range &amp; 10 Flagship Routes (2026-2027) | MileArc</title>
+  <meta name="description" content="Compare Boeing 787-9 (7,565 nm), Airbus A350-900 (8,100 nm), and A350-1000 (8,700 nm) published vs -8% usable reserve range across 10 CSV-verified WGS-84 long-haul routes.">
+  <link rel="canonical" href="https://victorjones2027.github.io/flight-miles-geodesic/aircraft-range-2026.html">
+  <style>
+    :root { --bg:#0f141a; --surface:#161d26; --surface-2:#1c2430; --border:#2e3a48; --text:#f2f4f7; --muted:#a0aec0; --gold:#d6b25e; --teal:#40c4aa; --coral:#e86c5e; --blue:#60a5fa; }
+    * { box-sizing: border-box; }
+    html, body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.6; }
+    a { color:var(--gold); text-decoration:none; border-bottom:1px solid rgba(214,178,94,0.35); }
+    a:hover { color:#fff; border-bottom-color:var(--gold); }
+    .topbar { height:5px; background:linear-gradient(90deg,var(--blue),var(--teal),var(--gold)); }
+    .wrap { max-width:980px; margin:0 auto; padding:30px 20px 60px; }
+    .nav { font-size:14px; margin-bottom:18px; color:var(--muted); }
+    header, section { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:24px; margin-bottom:22px; }
+    h1 { margin:0 0 10px; font-size:clamp(24px,3.6vw,34px); line-height:1.2; color:#fff; }
+    h2 { margin:0 0 10px; font-size:20px; color:#fff; border-bottom:1px solid var(--border); padding-bottom:8px; }
+    p { margin:8px 0 12px; color:#d8dee6; }
+    .table-wrap { overflow-x:auto; margin-top:12px; }
+    table { width:100%; border-collapse:collapse; font-size:14px; min-width:560px; }
+    th, td { padding:10px 12px; text-align:left; border-bottom:1px solid var(--border); }
+    th { color:var(--muted); font-size:12px; text-transform:uppercase; background:var(--surface-2); }
+    td.num, th.num { text-align:right; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
+    .neg { color:var(--coral); } .pos { color:var(--teal); }
+    ul { margin:8px 0; padding-left:20px; }
+    li { margin:6px 0; }
+    footer { text-align:center; color:var(--muted); font-size:13px; margin-top:20px; }
+  </style>
+</head>
+<body>
+  <div class="topbar"></div>
+  <div class="wrap">
+    <div class="nav"><a href="./index.html">&larr; Benchmark Home</a> &middot; <a href="./eu261.html">EU261 Study</a> &middot; <a href="./airline-miles-2026.html">Airline Miles 2026</a> &middot; <a href="./uk261-vs-eu261.html">UK261 vs EU261</a> &middot; <a href="https://flightmilecalculator.com/aircraft/">Aircraft Fleet Hub</a></div>
+    <header>
+      <h1>Boeing 787-9 vs. Airbus A350-900 vs. A350-1000 Range Benchmark (2026-2027)</h1>
+      <p>Brochure maximum aircraft range assumes calm still air and ideal payload. Real long-haul route planning budgets roughly an <strong>8% usable reserve buffer</strong> for headwinds, ETOPS routing deviations, and mandatory reserves. Compare MileArc's flagship composite widebodies against 10 CSV-verified <strong>WGS-84 Vincenty</strong> routes computed in <a href="https://www.npmjs.com/package/flight-miles-geodesic">JavaScript (npm v1.2.0)</a>, <a href="https://pkg.go.dev/github.com/victorjones2027/flight-miles-geodesic@v1.2.0">pure Go (pkg.go.dev v1.2.0)</a>, and <a href="https://github.com/victorjones2027/flight-miles-geodesic/blob/main/examples/python_eu261_audit.py">Python stdlib</a>.</p>
+    </header>
+
+    <section>
+      <h2>1. Widebody Still-Air Range vs. Usable (-8% Reserve)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Aircraft</th><th class="num">Max Still-Air (nm)</th><th>Max (mi / km)</th><th class="num">Usable (-8%)</th><th>Cruise</th><th>Range Ring Map</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Boeing 787-9 Dreamliner</td><td class="num">7,565 nm</td><td>8,706 mi / 14,010 km</td><td class="num">6,960 nm</td><td>Mach 0.85</td><td><a href="https://flightmilecalculator.com/aircraft/boeing-787-9/">787-9 Map</a></td></tr>
+            <tr><td>Airbus A350-900</td><td class="num">8,100 nm</td><td>9,321 mi / 15,001 km</td><td class="num">7,452 nm</td><td>Mach 0.85</td><td><a href="https://flightmilecalculator.com/aircraft/airbus-a350-900/">A350-900 Map</a></td></tr>
+            <tr><td>Airbus A350-1000</td><td class="num">8,700 nm</td><td>10,012 mi / 16,112 km</td><td class="num">8,004 nm</td><td>Mach 0.85</td><td><a href="https://flightmilecalculator.com/aircraft/airbus-a350-1000/">A350-1000 Map</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p><em>Note: Ultra-long-haul routes such as SIN to JFK/EWR deploy the specialized A350-900ULR variant (up to 9,700 nm). Also explore narrowbody <a href="https://flightmilecalculator.com/aircraft/airbus-a321xlr/">Airbus A321XLR</a> and business jet <a href="https://flightmilecalculator.com/aircraft/gulfstream-g700/">Gulfstream G700</a> range maps.</em></p>
+    </section>
+
+    <section>
+      <h2>2. 10 Flagship Long-Haul Routes (100% CSV-Verified WGS-84)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Route</th><th class="num">WGS-84 km</th><th class="num">WGS-84 mi</th><th class="num">Haversine Drift</th><th>Fits -8% Reserve?</th><th>Calculator</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>JFK - LHR</td><td class="num">5,554.73</td><td class="num">3,451.55</td><td class="num neg">-14.89 km</td><td>787-9, A350-900, A350-1000</td><td><a href="https://flightmilecalculator.com/routes/jfk-to-lhr/">JFK-LHR</a></td></tr>
+            <tr><td>BOS - LHR</td><td class="num">5,254.68</td><td class="num">3,265.10</td><td class="num neg">-14.56 km</td><td>787-9, A350-900, A350-1000</td><td><a href="https://flightmilecalculator.com/routes/bos-to-lhr/">BOS-LHR</a></td></tr>
+            <tr><td>ORD - LHR</td><td class="num">6,361.55</td><td class="num">3,952.89</td><td class="num neg">-17.67 km</td><td>787-9, A350-900, A350-1000</td><td><a href="https://flightmilecalculator.com/routes/ord-to-lhr/">ORD-LHR</a></td></tr>
+            <tr><td>ATL - LHR</td><td class="num">6,776.46</td><td class="num">4,210.70</td><td class="num neg">-15.56 km</td><td>787-9, A350-900, A350-1000</td><td><a href="https://flightmilecalculator.com/routes/atl-to-lhr/">ATL-LHR</a></td></tr>
+            <tr><td>DFW - LHR</td><td class="num">7,644.97</td><td class="num">4,750.36</td><td class="num neg">-17.60 km</td><td>787-9, A350-900, A350-1000</td><td><a href="https://flightmilecalculator.com/routes/dfw-to-lhr/">DFW-LHR</a></td></tr>
+            <tr><td>YYZ - LHR</td><td class="num">5,723.53</td><td class="num">3,556.44</td><td class="num neg">-16.33 km</td><td>787-9, A350-900, A350-1000</td><td><a href="https://flightmilecalculator.com/routes/yyz-to-lhr/">YYZ-LHR</a></td></tr>
+            <tr><td>JFK - CDG</td><td class="num">5,849.81</td><td class="num">3,634.90</td><td class="num neg">-15.66 km</td><td>787-9, A350-900, A350-1000</td><td><a href="https://flightmilecalculator.com/routes/jfk-to-cdg/">JFK-CDG</a></td></tr>
+            <tr><td>IAD - FRA</td><td class="num">6,567.32</td><td class="num">4,080.74</td><td class="num neg">-17.15 km</td><td>787-9, A350-900, A350-1000</td><td><a href="https://flightmilecalculator.com/routes/iad-to-fra/">IAD-FRA</a></td></tr>
+            <tr><td>LHR - SIN</td><td class="num">10,887.78</td><td class="num">6,765.35</td><td class="num neg">-4.62 km</td><td>787-9, A350-900, A350-1000</td><td><a href="https://flightmilecalculator.com/routes/lhr-to-sin/">LHR-SIN</a></td></tr>
+            <tr><td>SFO - SIN</td><td class="num">13,592.98</td><td class="num">8,446.29</td><td class="num neg">-11.46 km</td><td>A350-900, A350-1000 (tight on 787-9)</td><td><a href="https://flightmilecalculator.com/routes/sfo-to-sin/">SFO-SIN</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>3. Interactive Flight Tools, Open APIs &amp; Archives</h2>
+      <ul>
+        <li><a href="https://flightmilecalculator.com/">MileArc Flight Miles Calculator</a></li>
+        <li><a href="https://flightmilecalculator.com/aircraft/">All 20 Aircraft Range Maps</a></li>
+        <li><a href="https://flightmilecalculator.com/flight-time-calculator/">Flight Time Calculator</a></li>
+        <li><a href="https://flightmilecalculator.com/flight-co2-calculator/">Flight CO2 Calculator</a></li>
+        <li><a href="https://flightmilecalculator.com/batch-calculator/">Batch CSV Route Auditor</a></li>
+        <li><a href="https://flightmilecalculator.com/points-vs-cash-calculator/">Points vs. Cash Calculator</a></li>
+        <li><a href="https://flightmilecalculator.com/guides/eu261-flight-distance-compensation/">EU261 &amp; UK261 Distance Guide</a></li>
+        <li><a href="https://flightmilecalculator.com/api/">Free No-Key REST API (CORS: *)</a></li>
+        <li><a href="https://flightmilecalculator.com/mcp/">Remote MCP Server (Streamable HTTP)</a></li>
+        <li><a href="https://www.npmjs.com/package/flight-miles-geodesic">npm: flight-miles-geodesic (v1.2.0)</a></li>
+        <li><a href="https://pkg.go.dev/github.com/victorjones2027/flight-miles-geodesic@v1.2.0">pkg.go.dev: flight-miles-geodesic (v1.2.0)</a></li>
+        <li><a href="https://zenodo.org/records/25741259">Zenodo Permanent DOI (10.5281/zenodo.25741259)</a></li>
+        <li><a href="https://flight-miles-geodesic.readthedocs.io/en/latest/">Read the Docs (MkDocs)</a></li>
+        <li><a href="https://huggingface.co/spaces/victorjones2027/milearc-flight-distance-benchmark">Hugging Face Static Space</a></li>
+        <li><a href="https://github.com/victorjones2027/flight-miles-geodesic">GitHub MIT Repository (JS + Go + Python)</a></li>
+      </ul>
+    </section>
+
+    <footer>MileArc Open Geodesic Benchmark &middot; MIT License &middot; Still-air range estimates for route comparison only, not operational flight dispatch.</footer>
+  </div>
+</body>
+</html>
