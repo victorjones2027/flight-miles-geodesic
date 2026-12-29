@@ -1,0 +1,13 @@
+site_name: MileArc Flight Miles Geodesic
+site_description: Zero-dependency WGS-84 Vincenty great-circle flight distance, bearing, block time, and EU261/UK261 distance tier calculator.
+site_url: https://flight-miles-geodesic.readthedocs.io/
+repo_url: https://github.com/victorjones2027/flight-miles-geodesic
+repo_name: victorjones2027/flight-miles-geodesic
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - content.code.copy
+nav:
+  - Home: index.md
+  - EU261 & WGS-84 Benchmark: eu261-benchmark.md
