@@ -48,6 +48,14 @@ console.log(classifyEu261Band(trip.directOriginToDestKm));
 
 Permanent open benchmark archive: [Zenodo DOI 10.5281/zenodo.25741259](https://zenodo.org/records/25741259) · [Kaggle](https://www.kaggle.com/datasets/victorjones2027/flight-miles-wgs-84-and-eu261-benchmark-2026) · [Hugging Face](https://huggingface.co/datasets/victorjones2027/flight-miles-wgs84-eu261-benchmark-2026) · [GitBook Docs](https://milearc.gitbook.io/milearc-docs).
 
+## Agent Skill (`npx skills`)
+
+Install the MileArc WGS-84 & EU261 skill directly into Claude Code, Codex, or Cursor:
+
+```bash
+npx skills add victorjones2027/flight-miles-geodesic
+```
+
 ## Run Tests
 
 ```bash
