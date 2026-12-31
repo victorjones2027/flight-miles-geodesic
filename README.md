@@ -93,25 +93,5 @@ Documentation on [pkg.go.dev](https://pkg.go.dev/github.com/victorjones2027/flig
 
 ## License
 
-MIT — extracted from the open geodesic calculation module powering [flightmilecalculator.com](https://flightmilecalculator.com/).
+MIT — extracted from the open geodesic calculation module powering [MileArc](https://flightmilecalculator.com/).
 
-## Publications & References
-
-Independent engineering notes, 2026 loyalty benchmarks, and static reference sheets authored by the MileArc maintainer:
-
-- **Main Tool:** [MileArc Flight Miles Calculator](https://flightmilecalculator.com/) · [Batch CSV](https://flightmilecalculator.com/batch-calculator/) · [Aircraft Range Maps](https://flightmilecalculator.com/aircraft/) · [Free REST API](https://flightmilecalculator.com/api/) · [MCP Server](https://flightmilecalculator.com/mcp/)
-- **Technical & Engineering Notes:**
-  - [Why Haversine Drifts by 18 Miles on Transpacific Flights (Dev.to)](https://dev.to/victorjones2027/why-haversine-drifts-by-18-miles-on-transpacific-flights-wgs-84-vincenty-eu261-in-2hb)
-  - [Modeling 2026 US Airline Miles Valuations in Vanilla JS (Dev.to)](https://dev.to/victorjones2027/modeling-2026-us-airline-miles-points-to-dollars-valuations-in-vanilla-js-47ep)
-  - [Single-Source-of-Truth Loyalty Rules & EU261 Architecture (Hashnode)](https://victorjones2027.hashnode.dev/modeling-2026-airline-loyalty-rules-eu261-flight-distance-as-a-single-source-of-truth-in-zero-dependency-js)
-  - [Free Batch CSV, CO2 & Aircraft Range Tools in 2026 (Blogger)](https://flightmilecalculator.blogspot.com/2026/12/free-batch-csv-flight-distance-co2.html)
-- **Research Briefs & Reference Mirrors:**
-  - [LAX to Tokyo NRT 2026 Cash vs. Miles Study (Medium)](https://medium.com/@victorjones2027/lax-to-tokyo-nrt-in-2026-cash-vs-miles-6-airline-earn-math-fixed-partner-award-charts-993f64bd89a1)
-  - [2026 US Airline Loyalty Changes Breakdown (Substack)](https://victorjones828097.substack.com/p/why-most-2026-airline-miles-calculators)
-  - [Air Miles vs. Statute Miles in 2026 (Substack)](https://victorjones828097.substack.com/p/air-miles-vs-statute-miles-in-2026)
-  - [2026 Flight Miles & Airline Earning Guide (WordPress)](https://flightmilecalculator.wordpress.com/2026/12/21/flight-miles-calculator-guide-2026-distance-flight-time-us-airline-earning/)
-  - [MileArc 2026 Slide Deck (Slides.com)](https://slides.com/victorjones-1/milearc-flight-miles-2026)
-  - [2026 Flight Miles Reference Hub (Google Sites)](https://sites.google.com/view/milearc-flight-miles-2026)
-  - [Static Geodesic Reference Sheet (Neocities)](https://milearc.neocities.org/)
-  - [MileArc Wiki Reference (Wikidot)](https://milearc.wikidot.com/)
-  - [2026 Airline Miles & Valuation Notes (Pixnet)](https://milearc2026.pixnet.net/blog/posts/975313146073986839)
