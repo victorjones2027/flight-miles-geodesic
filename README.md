@@ -79,6 +79,18 @@ go get github.com/victorjones2027/flight-miles-geodesic@v1.2.0
 
 Documentation on [pkg.go.dev](https://pkg.go.dev/github.com/victorjones2027/flight-miles-geodesic) links directly to the [MileArc Calculator](https://flightmilecalculator.com/), [EU261 Guide](https://flightmilecalculator.com/guides/eu261-flight-distance-compensation/), [Free No-Key API](https://flightmilecalculator.com/api/), [Remote MCP Server](https://flightmilecalculator.com/mcp/), and the permanent [Zenodo Benchmark DOI 10.5281/zenodo.25741259](https://zenodo.org/records/25741259).
 
+## Directories & Verified Listings
+
+- **npm**: [`flight-miles-geodesic` (`v1.2.0`)](https://www.npmjs.com/package/flight-miles-geodesic) · [jsDelivr CDN](https://www.jsdelivr.com/package/npm/flight-miles-geodesic)
+- **Go Docs**: [`pkg.go.dev/github.com/victorjones2027/flight-miles-geodesic`](https://pkg.go.dev/github.com/victorjones2027/flight-miles-geodesic)
+- **Official MCP Registry**: [`com.flightmilecalculator/milearc`](https://registry.modelcontextprotocol.io/v0.1/servers/com.flightmilecalculator%2Fmilearc/versions/latest)
+- **Curated Directories & Agent Skills**:
+  - [Agentic Awesome Skills (`SKILL.md`)](https://github.com/sickn33/agentic-awesome-skills/blob/main/skills/milearc-flight-miles/SKILL.md)
+  - [AIAnytime MCP Directory](https://mcp.aianytime.net/s/milearc-flight-miles/) · [TensorBlock MCP Index](https://tensorblock.co/mcp/servers/github-victorjones2027-flight-miles-geodesic-4c8b3cec)
+  - [Dev Resources (`devresourc.es`)](https://devresourc.es/resource/milearc/011armf7) · [Open WebUI Tools](https://openwebui.com/posts/483a2617-ba80-4ca6-9b7f-276b7669e506)
+  - [Awesome Travel](https://github.com/unseen1980/awesome-travel) · [Awesome MCP List](https://github.com/MobinX/awesome-mcp-list) · [Free Public APIs](https://www.freepublicapis.com/milearc-flight-api)
+- **Documentation & Benchmark Mirrors**: [GitHub Pages](https://victorjones2027.github.io/flight-miles-geodesic/) · [Read the Docs](https://flight-miles-geodesic.readthedocs.io/en/latest/) · [Hugging Face Space](https://victorjones2027-milearc-flight-distance-benchmark.static.hf.space/index.html)
+
 ## License
 
 MIT — extracted from the open geodesic calculation module powering [flightmilecalculator.com](https://flightmilecalculator.com/).
