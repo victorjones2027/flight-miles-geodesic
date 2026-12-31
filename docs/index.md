@@ -3,11 +3,11 @@
 Zero-dependency JavaScript (ESM) library for WGS-84 ellipsoidal Vincenty great-circle flight distance (`mi`, `km`, `nm`), initial true bearing, estimated block flight time, and statutory EU261 / UK261 distance tiers.
 
 - **License**: MIT
-- **Live Calculator**: [MileArc Flight Miles Calculator](https://flightmilecalculator.com/)
-- **Airport Distance Tool**: [Airport Distance Calculator](https://flightmilecalculator.com/airport-distance-calculator/)
-- **Flight Map Maker**: [CSV-to-SVG/PNG Flight Map Maker](https://flightmilecalculator.com/flight-map-maker/)
-- **Free No-Key JSON API**: [MileArc Aviation Distance API](https://flightmilecalculator.com/api/)
-- **Remote MCP Server**: [MileArc MCP Server](https://flightmilecalculator.com/mcp/)
+- **Live Calculator**: MileArc Flight Miles Calculator
+- **Airport Distance Tool**: Airport Distance Calculator
+- **Flight Map Maker**: CSV-to-SVG/PNG Flight Map Maker
+- **Free No-Key JSON API**: MileArc Aviation Distance API
+- **Remote MCP Server**: MileArc MCP Server
 - **GitBook Docs**: [MileArc Documentation](https://milearc.gitbook.io/milearc-docs)
 - **npm Package**: [flight-miles-geodesic](https://www.npmjs.com/package/flight-miles-geodesic)
 - **Source Repository**: [github.com/victorjones2027/flight-miles-geodesic](https://github.com/victorjones2027/flight-miles-geodesic)
@@ -65,3 +65,7 @@ console.log(classifyEu261Band(route.directOriginToDestKm));
 - `computeRoute(stops)` - Multi-leg itinerary calculator returning leg-by-leg totals, direct origin-to-destination km, and detour mileage.
 
 See the [EU261 & WGS-84 Benchmark](eu261-benchmark.md) page for empirical error measurements across 72 scheduled commercial routes.
+
+---
+
+*Reference implementation and open benchmark archive: [flight-miles-geodesic on GitHub](https://github.com/victorjones2027/flight-miles-geodesic) · [MileArc](https://flightmilecalculator.com/) · [Zenodo DOI](https://zenodo.org/records/25741259).*

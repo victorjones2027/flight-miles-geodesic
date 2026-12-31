@@ -2,10 +2,10 @@
 
 Under EC Regulation 261/2004 (EU261) and post-Brexit UK261, statutory passenger compensation for eligible flight delays and cancellations scales across three rigid great-circle distance tiers. Measuring the right distance between airport reference points (IATA codes) determines the maximum payout tier.
 
-- **Interactive Checker**: [EU261 & UK261 Flight Distance Compensation Guide](https://flightmilecalculator.com/guides/eu261-flight-distance-compensation/)
-- **General Calculator**: [MileArc Flight Miles Calculator](https://flightmilecalculator.com/)
-- **Airport Distance Tool**: [Airport Distance Calculator](https://flightmilecalculator.com/airport-distance-calculator/)
-- **Free JSON API**: [MileArc Aviation Distance API](https://flightmilecalculator.com/api/)
+- **Interactive Checker**: EU261 & UK261 Flight Distance Compensation Guide
+- **General Calculator**: MileArc Flight Miles Calculator
+- **Airport Distance Tool**: Airport Distance Calculator
+- **Free JSON API**: MileArc Aviation Distance API
 - **Permanent DOI Dataset**: [Zenodo 10.5281/zenodo.25741259](https://zenodo.org/records/25741259)
 
 ## Statutory Compensation Thresholds
@@ -24,19 +24,23 @@ All 14 routes below exceed `3,500 km` direct great-circle distance (EUR 600 / GB
 
 | Route | WGS-84 km | WGS-84 mi | Haversine Drift km | EU261 / UK261 | Route Reference |
 | :--- | ---: | ---: | ---: | :--- | :--- |
-| `JFK-LHR` | 5,554.73 | 3,451.55 | -14.89 | EUR 600 / GBP 520 | [JFK-LHR](https://flightmilecalculator.com/routes/jfk-to-lhr/) |
-| `BOS-LHR` | 5,254.68 | 3,265.10 | -14.56 | EUR 600 / GBP 520 | [BOS-LHR](https://flightmilecalculator.com/routes/bos-to-lhr/) |
-| `ORD-LHR` | 6,361.55 | 3,952.89 | -17.67 | EUR 600 / GBP 520 | [ORD-LHR](https://flightmilecalculator.com/routes/ord-to-lhr/) |
-| `ATL-LHR` | 6,776.46 | 4,210.70 | -15.56 | EUR 600 / GBP 520 | [ATL-LHR](https://flightmilecalculator.com/routes/atl-to-lhr/) |
-| `DFW-LHR` | 7,644.97 | 4,750.36 | -17.60 | EUR 600 / GBP 520 | [DFW-LHR](https://flightmilecalculator.com/routes/dfw-to-lhr/) |
-| `YYZ-LHR` | 5,723.53 | 3,556.44 | -16.33 | EUR 600 / GBP 520 | [YYZ-LHR](https://flightmilecalculator.com/routes/yyz-to-lhr/) |
-| `JFK-CDG` | 5,849.81 | 3,634.90 | -15.66 | EUR 600 / GBP 520 | [JFK-CDG](https://flightmilecalculator.com/routes/jfk-to-cdg/) |
-| `JFK-AMS` | 5,863.40 | 3,643.34 | -15.81 | EUR 600 / GBP 520 | [JFK-AMS](https://flightmilecalculator.com/routes/jfk-to-ams/) |
-| `JFK-FCO` | 6,884.00 | 4,277.52 | -17.54 | EUR 600 / GBP 520 | [JFK-FCO](https://flightmilecalculator.com/routes/jfk-to-fco/) |
-| `IAD-FRA` | 6,567.32 | 4,080.74 | -17.15 | EUR 600 / GBP 520 | [IAD-FRA](https://flightmilecalculator.com/routes/iad-to-fra/) |
-| `BOS-DUB` | 4,816.76 | 2,993.00 | -13.22 | EUR 600 / GBP 520 | [BOS-DUB](https://flightmilecalculator.com/routes/bos-to-dub/) |
-| `LHR-DXB` | 5,505.27 | 3,420.82 | -6.78 | EUR 600 / GBP 520 | [LHR-DXB](https://flightmilecalculator.com/routes/lhr-to-dxb/) |
-| `LHR-SIN` | 10,887.78 | 6,765.35 | -4.62 | EUR 600 / GBP 520 | [LHR-SIN](https://flightmilecalculator.com/routes/lhr-to-sin/) |
-| `LHR-CAI` | 3,535.74 | 2,197.01 | -2.84 | EUR 600 / GBP 520 | [EU261 Guide](https://flightmilecalculator.com/guides/eu261-flight-distance-compensation/) |
+| `JFK-LHR` | 5,554.73 | 3,451.55 | -14.89 | EUR 600 / GBP 520 | JFK-LHR |
+| `BOS-LHR` | 5,254.68 | 3,265.10 | -14.56 | EUR 600 / GBP 520 | BOS-LHR |
+| `ORD-LHR` | 6,361.55 | 3,952.89 | -17.67 | EUR 600 / GBP 520 | ORD-LHR |
+| `ATL-LHR` | 6,776.46 | 4,210.70 | -15.56 | EUR 600 / GBP 520 | ATL-LHR |
+| `DFW-LHR` | 7,644.97 | 4,750.36 | -17.60 | EUR 600 / GBP 520 | DFW-LHR |
+| `YYZ-LHR` | 5,723.53 | 3,556.44 | -16.33 | EUR 600 / GBP 520 | YYZ-LHR |
+| `JFK-CDG` | 5,849.81 | 3,634.90 | -15.66 | EUR 600 / GBP 520 | JFK-CDG |
+| `JFK-AMS` | 5,863.40 | 3,643.34 | -15.81 | EUR 600 / GBP 520 | JFK-AMS |
+| `JFK-FCO` | 6,884.00 | 4,277.52 | -17.54 | EUR 600 / GBP 520 | JFK-FCO |
+| `IAD-FRA` | 6,567.32 | 4,080.74 | -17.15 | EUR 600 / GBP 520 | IAD-FRA |
+| `BOS-DUB` | 4,816.76 | 2,993.00 | -13.22 | EUR 600 / GBP 520 | BOS-DUB |
+| `LHR-DXB` | 5,505.27 | 3,420.82 | -6.78 | EUR 600 / GBP 520 | LHR-DXB |
+| `LHR-SIN` | 10,887.78 | 6,765.35 | -4.62 | EUR 600 / GBP 520 | LHR-SIN |
+| `LHR-CAI` | 3,535.74 | 2,197.01 | -2.84 | EUR 600 / GBP 520 | EU261 Guide |
 
 *Note: Technical distance reference only; verify claim eligibility directly with the airline, national enforcement body, or UK CAA.*
+
+---
+
+*Reference implementation and open benchmark archive: [flight-miles-geodesic on GitHub](https://github.com/victorjones2027/flight-miles-geodesic) · [MileArc](https://flightmilecalculator.com/) · [Zenodo DOI](https://zenodo.org/records/25741259).*
