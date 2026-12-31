@@ -1,109 +1,39 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>UK261 vs EU261 Fixed Payouts, Borderline LHR Routes &amp; ECJ C-559/16 | MileArc</title>
-  <meta name="description" content="Compare post-Brexit UK261 (GBP 220/350/520) vs EU261 (EUR 250/400/600) fixed statutory compensation tiers across 6 verified LHR borderline routes and ECJ C-559/16 connecting itineraries.">
-  <link rel="canonical" href="https://victorjones2027.github.io/flight-miles-geodesic/uk261-vs-eu261.html">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>UK261 Thresholds — flight-miles-geodesic</title>
+  <meta name="description" content="UK261 Thresholds documentation for the MIT-licensed flight-miles-geodesic WGS-84 Vincenty library." />
   <style>
-    :root { --bg:#0f141a; --surface:#161d26; --surface-2:#1c2430; --border:#2e3a48; --text:#f2f4f7; --muted:#a0aec0; --gold:#d6b25e; --teal:#40c4aa; --coral:#e86c5e; --blue:#60a5fa; }
-    * { box-sizing: border-box; }
-    html, body { margin:0; padding:0; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.6; }
-    a { color:var(--gold); text-decoration:none; border-bottom:1px solid rgba(214,178,94,0.35); }
-    a:hover { color:#fff; border-bottom-color:var(--gold); }
-    .topbar { height:5px; background:linear-gradient(90deg,var(--blue),var(--teal),var(--gold)); }
-    .wrap { max-width:980px; margin:0 auto; padding:30px 20px 60px; }
-    .nav { font-size:14px; margin-bottom:18px; color:var(--muted); }
-    header, section { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:24px; margin-bottom:22px; }
-    h1 { margin:0 0 10px; font-size:clamp(24px,3.6vw,34px); line-height:1.2; color:#fff; }
-    h2 { margin:0 0 10px; font-size:20px; color:#fff; border-bottom:1px solid var(--border); padding-bottom:8px; }
-    p { margin:8px 0 12px; color:#d8dee6; }
-    .table-wrap { overflow-x:auto; margin-top:12px; }
-    table { width:100%; border-collapse:collapse; font-size:14px; min-width:560px; }
-    th, td { padding:10px 12px; text-align:left; border-bottom:1px solid var(--border); }
-    th { color:var(--muted); font-size:12px; text-transform:uppercase; background:var(--surface-2); }
-    td.num, th.num { text-align:right; font-family:ui-monospace,SFMono-Regular,Consolas,monospace; }
-    .neg { color:var(--coral); } .pos { color:var(--teal); }
-    ul { margin:8px 0; padding-left:20px; }
-    li { margin:6px 0; }
-    footer { text-align:center; color:var(--muted); font-size:13px; margin-top:20px; }
+    body{font-family:Georgia,serif;max-width:740px;margin:2.5rem auto;padding:0 1.25rem;line-height:1.7;color:#1e293b;background:#faf8f5}
+    nav{font-family:system-ui,sans-serif;font-size:.88rem;border-bottom:1px solid #d6d0c4;padding-bottom:.75rem;margin-bottom:2rem;display:flex;flex-wrap:wrap;gap:1rem}
+    nav a{color:#475569;text-decoration:none} nav a.active{color:#0f172a;font-weight:700} nav a:hover{text-decoration:underline}
+    h1{font-size:1.8rem;margin:.2rem 0 1rem;color:#0f172a}
+    code,pre{font-family:ui-monospace,Consolas,monospace;background:#f1eee8;border-radius:4px}
+    pre{padding:1rem;overflow-x:auto;font-size:.88rem}
+    table{width:100%;border-collapse:collapse;margin:1.25rem 0;font-family:system-ui,sans-serif;font-size:.9rem}
+    th,td{padding:.55rem .65rem;border-bottom:1px solid #d6d0c4;text-align:left}
+    th{background:#f1eee8;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+    footer{margin-top:2.5rem;padding-top:1rem;border-top:1px solid #d6d0c4;font-family:system-ui,sans-serif;font-size:.86rem;color:#64748b}
+    a{color:#7c5a18}
   </style>
 </head>
 <body>
-  <div class="topbar"></div>
-  <div class="wrap">
-    <div class="nav"><a href="./index.html">&larr; Benchmark Home</a> &middot; <a href="./eu261.html">EU261 Borderline Study</a> &middot; <a href="./airline-miles-2026.html">Airline Miles 2026</a> &middot; <a href="./aircraft-range-2026.html">787 vs A350 Range</a> &middot; <a href="https://flightmilecalculator.com/guides/eu261-flight-distance-compensation/">Interactive EU261 Guide</a></div>
-    <header>
-      <h1>UK261 vs. EU261 Fixed Payouts &amp; Borderline LHR Reference (2026-2027)</h1>
-      <p>Following Brexit, UK261 retained the exact same <strong>1,500 km</strong> and <strong>3,500 km</strong> great-circle cutoffs as EC Regulation 261/2004 while fixing payouts permanently in British pounds (<strong>GBP 220 / 350 / 520</strong>) alongside EU261's fixed euros (<strong>EUR 250 / 400 / 600</strong>). Jurisdiction follows departure direction: UK departures trigger UK261 on any carrier; EU departures trigger EU261 on any carrier; inbound flights from outside qualify only on UK- or EU-registered airlines.</p>
-    </header>
-
-    <section>
-      <h2>1. 6 Verified Borderline Routes From London Heathrow (LHR)</h2>
-      <p>Computed with our zero-dependency WGS-84 Vincenty module available in <a href="https://www.npmjs.com/package/flight-miles-geodesic">JavaScript (npm v1.2.0)</a>, <a href="https://pkg.go.dev/github.com/victorjones2027/flight-miles-geodesic@v1.2.0">pure Go (pkg.go.dev v1.2.0)</a>, and <a href="https://github.com/victorjones2027/flight-miles-geodesic/blob/main/examples/python_eu261_audit.py">Python (stdlib)</a>:</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Route</th><th class="num">WGS-84 km</th><th class="num">WGS-84 mi</th><th class="num">Haversine Drift</th><th>UK261 Out / EU261 Return</th><th>Tool Link</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>LHR - FCO (Rome)</td><td class="num">1,445.52</td><td class="num">898.20</td><td class="num neg">-1.63 km</td><td>GBP 220 / EUR 250</td><td><a href="https://flightmilecalculator.com/guides/eu261-flight-distance-compensation/">Check LHR-FCO</a></td></tr>
-            <tr><td>LHR - LIS (Lisbon)</td><td class="num">1,564.05</td><td class="num">971.86</td><td class="num neg">-0.12 km</td><td>GBP 350 / EUR 400</td><td><a href="https://flightmilecalculator.com/airport-distance-calculator/">Airport Distance</a></td></tr>
-            <tr><td>LHR - AGP (Malaga)</td><td class="num">1,674.85</td><td class="num">1,040.70</td><td class="num pos">+1.01 km</td><td>GBP 350 / EUR 400</td><td><a href="https://flightmilecalculator.com/flight-time-calculator/">Flight Time</a></td></tr>
-            <tr><td>LHR - ATH (Athens)</td><td class="num">2,430.32</td><td class="num">1,510.13</td><td class="num neg">-3.55 km</td><td>GBP 350 / EUR 400</td><td><a href="https://flightmilecalculator.com/flight-co2-calculator/">Flight CO2</a></td></tr>
-            <tr><td>LHR - CAI (Cairo)</td><td class="num">3,535.50</td><td class="num">2,196.85</td><td class="num neg">-2.84 km</td><td>GBP 520 / EUR 600</td><td><a href="https://flightmilecalculator.com/batch-calculator/">Batch CSV Audit</a></td></tr>
-            <tr><td>LHR - TLV (Tel Aviv)</td><td class="num">3,593.14</td><td class="num">2,232.67</td><td class="num neg">-4.43 km</td><td>GBP 520 / EUR 600</td><td><a href="https://flightmilecalculator.com/aircraft/">Aircraft Range</a></td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p>Notice <strong>LHR - CAI (3,535.50 km)</strong> clears the 3,500 km EUR 600 / GBP 520 cutoff by only 35.5 km. Using city-center coordinates rather than exact OurAirports reference points can flip borderline routes into the wrong statutory band.</p>
-    </section>
-
-    <section>
-      <h2>2. Single-Ticket Connections: ECJ Case C-559/16 (Flown vs. Direct)</h2>
-      <p>Under <em>Bossen v Brussels Airlines</em>, single-booking connecting flights use the direct great-circle distance from initial origin to final destination, never the sum of individual segments:</p>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr><th>Single-Ticket Itinerary</th><th class="num">Flown Sum (km)</th><th class="num">Statutory Direct (km)</th><th class="num">Detour (mi)</th><th>Tier</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>EDI &rarr; LHR &rarr; JFK</td><td class="num">6,089</td><td class="num">5,239</td><td class="num">528</td><td>EUR 600 / GBP 520</td></tr>
-            <tr><td>MAN &rarr; AMS &rarr; JFK</td><td class="num">6,352</td><td class="num">5,376</td><td class="num">606</td><td>EUR 600 / GBP 520</td></tr>
-            <tr><td>BOS &rarr; LHR &rarr; FCO</td><td class="num">6,700</td><td class="num">6,586</td><td class="num">71</td><td>EUR 600 / GBP 520</td></tr>
-            <tr><td>DUB &rarr; LHR &rarr; DXB</td><td class="num">5,955</td><td class="num">5,926</td><td class="num">18</td><td>EUR 600 / GBP 520</td></tr>
-            <tr><td>JFK &rarr; LHR &rarr; FRA</td><td class="num">6,211</td><td class="num">6,206</td><td class="num">3</td><td>EUR 600 / GBP 520</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section>
-      <h2>3. Interactive Route Calculators, Open APIs &amp; Archives</h2>
-      <ul>
-        <li><a href="https://flightmilecalculator.com/">MileArc Flight Miles Calculator</a></li>
-        <li><a href="https://flightmilecalculator.com/guides/eu261-flight-distance-compensation/">EU261 &amp; UK261 Flight Distance Compensation Guide</a></li>
-        <li><a href="https://flightmilecalculator.com/routes/jfk-to-lhr/">JFK to LHR Flight Distance (5,554.73 km)</a></li>
-        <li><a href="https://flightmilecalculator.com/routes/ord-to-lhr/">ORD to LHR Flight Distance (6,361.55 km)</a></li>
-        <li><a href="https://flightmilecalculator.com/routes/dfw-to-lhr/">DFW to LHR Flight Distance (7,644.97 km)</a></li>
-        <li><a href="https://flightmilecalculator.com/routes/jfk-to-cdg/">JFK to CDG Flight Distance (5,849.81 km)</a></li>
-        <li><a href="https://flightmilecalculator.com/routes/iad-to-fra/">IAD to FRA Flight Distance (6,567.32 km)</a></li>
-        <li><a href="https://flightmilecalculator.com/routes/lhr-to-sin/">LHR to SIN Flight Distance (10,887.78 km)</a></li>
-        <li><a href="https://flightmilecalculator.com/points-vs-cash-calculator/">Points vs. Cash Calculator</a></li>
-        <li><a href="https://flightmilecalculator.com/flight-map-maker/">Flight Map Maker (Local CSV to SVG/PNG)</a></li>
-        <li><a href="https://flightmilecalculator.com/api/">Free No-Key REST API (CORS: *)</a></li>
-        <li><a href="https://flightmilecalculator.com/mcp/">Remote MCP Server (Streamable HTTP)</a></li>
-        <li><a href="https://www.npmjs.com/package/flight-miles-geodesic">npm: flight-miles-geodesic (v1.2.0)</a></li>
-        <li><a href="https://pkg.go.dev/github.com/victorjones2027/flight-miles-geodesic@v1.2.0">pkg.go.dev: flight-miles-geodesic (v1.2.0)</a></li>
-        <li><a href="https://zenodo.org/records/25741259">Zenodo Permanent DOI (10.5281/zenodo.25741259)</a></li>
-        <li><a href="https://flight-miles-geodesic.readthedocs.io/en/latest/">Read the Docs (MkDocs, 4 Pages)</a></li>
-        <li><a href="https://huggingface.co/spaces/victorjones2027/milearc-flight-distance-benchmark">Hugging Face Static Space</a></li>
-        <li><a href="https://github.com/victorjones2027/flight-miles-geodesic">GitHub MIT Repository (JS + Go + Python)</a></li>
-      </ul>
-    </section>
-
-    <footer>MileArc Open Geodesic Benchmark &middot; MIT License &middot; Technical distance reference only; verify claim eligibility directly with your airline or UK CAA / EU authorities.</footer>
-  </div>
+  <nav aria-label="Documentation">
+    <a href="index.html" class="">Overview</a>
+    <a href="eu261.html" class="">EU261 Math</a>
+    <a href="uk261-vs-eu261.html" class="active">UK261 Thresholds</a>
+    <a href="airline-miles-2026.html" class="">Loyalty Model</a>
+    <a href="aircraft-range-2026.html" class="">Aircraft Notes</a>
+  </nav>
+  <main>
+    <h1>UK261 vs EU261 Boundary Distance Verification</h1>
+    <p>Post-Brexit UK261 mirrors the 1,500 km and 3,500 km orthodromic distance breakpoints with statutory tiers denominated in GBP (220 / 350 / 520). On borderline European pairs such as <code>LHR-AGP</code>, WGS-84 ellipsoidal distance differs from spherical Haversine approximations by roughly <code>+1.01 km</code>.</p>
+<p>All reproducible route test vectors are archived in the repository CSV and verified via <code>node test.mjs</code> and <code>go test -v ./...</code>.</p>
+  </main>
+  <footer>
+    Open-source MIT library: <a href="https://github.com/victorjones2027/flight-miles-geodesic">flight-miles-geodesic on GitHub</a> · Project homepage: <a href="https://flightmilecalculator.com/">MileArc</a> · Dataset: <a href="https://zenodo.org/records/25741259">Zenodo DOI</a>.
+  </footer>
 </body>
 </html>
